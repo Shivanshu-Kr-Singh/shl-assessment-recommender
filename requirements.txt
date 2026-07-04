@@ -6,11 +6,8 @@ uvicorn[standard]>=0.34.0
 httpx>=0.28.0
 beautifulsoup4>=4.12.0
 
-# Vector store & embeddings
-faiss-cpu>=1.12.0
-sentence-transformers[onnx]>=3.0.0
-onnxruntime>=1.17.0
-optimum>=1.17.0
+# Vector store & embeddings (lightweight — no PyTorch needed)
+scikit-learn>=1.4.0
 
 # BM25 keyword search
 rank-bm25>=0.2.2
