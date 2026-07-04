@@ -4,14 +4,17 @@ This module provides the AssessmentStore class which builds and manages
 both a dense FAISS index (using sentence-transformers embeddings) and a
 sparse BM25 index for hybrid keyword + semantic retrieval over the
 SHL assessment catalog.
+
+Uses the lightweight 'all-MiniLM-L6-v2' model via sentence-transformers
+with ONNX backend to minimize memory usage on free-tier deployments.
 """
 
 from __future__ import annotations
 
+import os
 import numpy as np
 import faiss
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 
 from app.logging_config import get_logger
 from app.models import Assessment
@@ -75,7 +78,7 @@ class AssessmentStore:
         self._name_lookup: dict[str, Assessment] = {}
 
         # Dense retrieval components
-        self._embedding_model: SentenceTransformer | None = None
+        self._embedding_model = None
         self._faiss_index: faiss.IndexFlatIP | None = None
 
         # Sparse retrieval components
@@ -133,7 +136,14 @@ class AssessmentStore:
         """
         logger.info("faiss_index_building", model=_EMBEDDING_MODEL_NAME)
 
-        self._embedding_model = SentenceTransformer(_EMBEDDING_MODEL_NAME)
+        # Lazy import to control memory — only load when needed
+        from sentence_transformers import SentenceTransformer
+
+        self._embedding_model = SentenceTransformer(
+            _EMBEDDING_MODEL_NAME,
+            backend="onnx",
+            model_kwargs={"provider": "CPUExecutionProvider"},
+        )
 
         # Generate embeddings for all assessments
         embeddings = self._embedding_model.encode(
