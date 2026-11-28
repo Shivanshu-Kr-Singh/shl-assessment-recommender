@@ -32,8 +32,8 @@ class LLMClient:
         - GEMINI_API_KEY: API key for Gemini provider
         - PRIMARY_LLM: Primary provider name (default: "groq")
         - FALLBACK_LLM: Fallback provider name (default: "gemini")
-        - PRIMARY_MODEL: Model for primary provider (default: "llama-3.1-8b-instant")
-        - FALLBACK_MODEL: Model for fallback provider (default: "gemini-1.5-flash")
+        - PRIMARY_MODEL: Model for primary provider (default: "openai/gpt-oss-20b")
+        - FALLBACK_MODEL: Model for fallback provider (default: "gemini-2.5-flash")
 
     Usage:
         client = LLMClient()
@@ -56,17 +56,17 @@ class LLMClient:
             primary: Primary provider name. Defaults to PRIMARY_LLM env var or "groq".
             fallback: Fallback provider name. Defaults to FALLBACK_LLM env var or "gemini".
             primary_model: Model for primary provider. Defaults to PRIMARY_MODEL env var
-                or "llama-3.1-8b-instant".
+                or "openai/gpt-oss-20b".
             fallback_model: Model for fallback provider. Defaults to FALLBACK_MODEL env var
-                or "gemini-1.5-flash".
+                or "gemini-2.5-flash".
         """
         self.primary = primary or os.getenv("PRIMARY_LLM", "groq")
         self.fallback = fallback or os.getenv("FALLBACK_LLM", "gemini")
         self.primary_model = primary_model or os.getenv(
-            "PRIMARY_MODEL", "llama-3.1-8b-instant"
+            "PRIMARY_MODEL", "openai/gpt-oss-20b"
         )
         self.fallback_model = fallback_model or os.getenv(
-            "FALLBACK_MODEL", "gemini-1.5-flash"
+            "FALLBACK_MODEL", "gemini-2.5-flash"
         )
 
         # Load API keys from environment

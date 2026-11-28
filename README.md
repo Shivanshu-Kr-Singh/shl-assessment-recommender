@@ -2,6 +2,20 @@
 
 A Conversational AI Agent that recommends SHL assessments from the Individual Test Solutions catalog. The agent is exposed as a stateless FastAPI service, carries full conversation history in each request, gathers context through clarifying questions, and returns structured recommendations grounded exclusively in the scraped SHL product catalog.
 
+![Demo](docs/demo.gif)
+<!-- TODO: replace docs/demo.gif with a real screenshot or GIF -->
+
+**Live demo:** [https://your-live-demo-url.onrender.com](https://your-live-demo-url.onrender.com) <!-- TODO: replace with your Render URL after deploying -->
+
+The free tier sleeps when idle, so the first load can take 1-2 minutes.
+
+## Features
+- Multi-turn chat that asks clarifying questions before recommending.
+- Hybrid retrieval (TF-IDF + BM25 with Reciprocal Rank Fusion) over 377 SHL assessments.
+- Recommendations grounded only in the scraped SHL catalog, with catalog URLs.
+- Scope checks that decline off-topic requests.
+- Stateless API with Groq as primary LLM and Gemini as fallback.
+
 ## Architecture Overview
 
 ```
@@ -23,24 +37,23 @@ A Conversational AI Agent that recommends SHL assessments from the Individual Te
 │   ┌──────▼──────┐ ┌────▼─────┐ ┌──────▼──────┐         │
 │   │  Scope      │ │  Vector  │ │  LLM        │         │
 │   │  Classifier │ │  Store   │ │  Client     │         │
-│   │             │ │(FAISS+   │ │(Groq/Gemini)│         │
+│   │             │ │(TF-IDF+  │ │(Groq/Gemini)│         │
 │   └─────────────┘ │  BM25)   │ └─────────────┘         │
 │                    └──────────┘                          │
 └─────────────────────────────────────────────────────────┘
 ```
 
-The system uses a **hybrid retrieval** approach combining FAISS (dense semantic search) with BM25 (sparse keyword matching), fused via Reciprocal Rank Fusion (RRF). This ensures both semantic similarity and exact keyword matches are captured when recommending assessments.
+The system uses a **hybrid retrieval** approach combining scikit-learn TF-IDF cosine similarity with BM25 (sparse keyword matching), fused via Reciprocal Rank Fusion (RRF). It uses roughly 30MB of memory instead of the 500MB+ that sentence-transformers would need, so it fits free-tier hosting.
 
 ## Tech Stack
 
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
 | Web Framework | FastAPI | Async HTTP API with auto-validation |
-| Vector Store | FAISS (faiss-cpu) | Dense semantic similarity search |
+| Similarity Search | scikit-learn (TF-IDF) | Cosine-similarity retrieval |
 | Keyword Search | rank-bm25 | Sparse keyword-based retrieval |
-| Embeddings | sentence-transformers (all-MiniLM-L6-v2) | Local embedding generation |
-| Primary LLM | Groq (llama-3.1-8b-instant) | Fast inference, generous free tier |
-| Fallback LLM | Google Gemini (gemini-1.5-flash) | Provider redundancy |
+| Primary LLM | Groq (openai/gpt-oss-20b) | Fast inference, generous free tier |
+| Fallback LLM | Google Gemini (gemini-2.5-flash) | Provider redundancy |
 | Scraping | httpx + BeautifulSoup4 | Async HTTP + HTML parsing |
 | Validation | Pydantic v2 | Request/response schema enforcement |
 | Logging | structlog | Structured JSON logging |
@@ -53,6 +66,8 @@ shl-assessment-recommender/
 ├── app/
 │   ├── __init__.py
 │   ├── main.py              # FastAPI app, endpoints, startup lifecycle
+│   ├── static/
+│   │   └── index.html       # Demo chat page served at /
 │   ├── models.py            # Pydantic request/response schemas
 │   ├── agent.py             # Agent orchestration logic
 │   ├── catalog/
@@ -67,7 +82,7 @@ shl-assessment-recommender/
 │   │   └── prompts.py       # System prompts and prompt templates
 │   └── retrieval/
 │       ├── __init__.py
-│       └── store.py         # Hybrid FAISS + BM25 retrieval
+│       └── store.py         # Hybrid TF-IDF + BM25 retrieval
 ├── scripts/
 │   ├── scrape_catalog.py    # Standalone scraping script
 │   └── evaluate.py          # Evaluation: Recall@10, behavior probes
@@ -134,6 +149,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 The service will be available at `http://localhost:8000`.
+Open `http://localhost:8000/` for the demo chat page. Swagger UI is at `/docs`.
 
 ### 6. (Optional) Rebuild the catalog
 
@@ -167,12 +183,6 @@ python scripts/scrape_catalog.py
 
 ```bash
 docker build -t shl-assessment-recommender .
-```
-
-The build downloads the sentence-transformers embedding model by default. To skip model preloading for faster dev builds:
-
-```bash
-docker build --build-arg PRELOAD_MODEL=false -t shl-assessment-recommender .
 ```
 
 ### Run the container
@@ -288,9 +298,8 @@ Multi-turn example:
 | `GEMINI_API_KEY` | Yes | — | API key for Google Gemini LLM provider |
 | `PRIMARY_LLM` | No | `groq` | Primary LLM provider name |
 | `FALLBACK_LLM` | No | `gemini` | Fallback LLM provider name |
-| `PRIMARY_MODEL` | No | `llama-3.1-8b-instant` | Model name for primary provider |
-| `FALLBACK_MODEL` | No | `gemini-1.5-flash` | Model name for fallback provider |
-| `EMBEDDING_MODEL` | No | `all-MiniLM-L6-v2` | Sentence-transformers model for embeddings |
+| `PRIMARY_MODEL` | No | `openai/gpt-oss-20b` | Model name for primary provider |
+| `FALLBACK_MODEL` | No | `gemini-2.5-flash` | Model name for fallback provider |
 | `LOG_LEVEL` | No | `INFO` | Logging level (DEBUG, INFO, WARNING, ERROR) |
 
 ## Testing
@@ -350,8 +359,11 @@ The service will be available at your Render URL (e.g., `https://shl-assessment-
 ### Notes
 
 - The free tier sleeps after 15 minutes of inactivity. First request after sleep triggers a cold start (~1-2 minutes).
-- The embedding model is preloaded during Docker build to minimize cold start time.
-- The FAISS + BM25 indexes are built at startup from the committed `catalog.json`.
+- The TF-IDF + BM25 indexes are built at startup from the committed `catalog.json`.
+
+## What I'd Add Next
+- Larger evaluation set with automated Recall@10 tracking on every commit.
+- Streaming responses and a simple web chat UI on top of the `/chat` endpoint.
 
 ## License
 

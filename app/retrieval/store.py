@@ -199,11 +199,6 @@ class AssessmentStore:
                 results.append((self._assessments[idx], float(scores[idx])))
         return results
 
-    # Keep old method names for compatibility with tests
-    def search_faiss(self, query: str, k: int = 10) -> list[tuple[Assessment, float]]:
-        """Alias for search_tfidf (backward compatibility)."""
-        return self.search_tfidf(query, k)
-
     def get_by_name(self, name: str) -> Assessment | None:
         """Look up an assessment by name (case-insensitive)."""
         return self._name_lookup.get(name.lower())

@@ -29,8 +29,8 @@ User Request (POST /chat)
 │     - Smart injection for common assessments  │
 │                                               │
 │  3. LLM Generation                            │
-│     - Groq (llama-3.1-8b-instant) primary     │
-│     - Gemini (gemini-1.5-flash) fallback      │
+│     - Groq (openai/gpt-oss-20b) primary     │
+│     - Gemini (gemini-2.5-flash) fallback      │
 │     - 15s timeout per provider                │
 │                                               │
 │  4. Post-Processing                           │
@@ -74,7 +74,7 @@ The OPQ32r personality questionnaire is included in recommendations by default (
 Instead of blocking any message containing "salary" (which would block "I have no salary constraints for this assessment"), we check for specific phrases like "what is the salary" or "average salary for." In-scope keywords take priority when both patterns match.
 
 ### 8. Dual LLM with Fallback
-Groq is fast (free tier, llama-3.1-8b-instant). If rate-limited or erroring, falls back to Gemini (gemini-1.5-flash). If both fail, returns a graceful error JSON. Total budget: 30 seconds per request.
+Groq is fast (free tier, openai/gpt-oss-20b). If rate-limited or erroring, falls back to Gemini (gemini-2.5-flash). If both fail, returns a graceful error JSON. Total budget: 30 seconds per request.
 
 ---
 
@@ -142,8 +142,8 @@ Manually replayed all 10 public conversation traces against the running service:
 | Web Framework | FastAPI | ~10MB |
 | Retrieval (dense) | scikit-learn TF-IDF | ~20MB |
 | Retrieval (sparse) | rank-bm25 | ~5MB |
-| Primary LLM | Groq (llama-3.1-8b-instant) | 0 (API) |
-| Fallback LLM | Gemini (gemini-1.5-flash) | 0 (API) |
+| Primary LLM | Groq (openai/gpt-oss-20b) | 0 (API) |
+| Fallback LLM | Gemini (gemini-2.5-flash) | 0 (API) |
 | Validation | Pydantic v2 | ~5MB |
 | Deployment | Render (Docker, free tier) | 512MB limit |
 | **Total runtime memory** | | **~50-80MB** |

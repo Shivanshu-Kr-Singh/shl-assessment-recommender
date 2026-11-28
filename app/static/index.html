@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHL Assessment Recommender</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; color: #1d2733; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }
+  h1 { font-size: 1.2rem; margin: 8px 0; }
+  #log { flex: 1; overflow-y: auto; background: #fff; border: 1px solid #d8dee4; border-radius: 8px; padding: 12px; }
+  .msg { margin: 8px 0; padding: 8px 12px; border-radius: 8px; max-width: 85%; white-space: pre-wrap; }
+  .user { background: #dbeafe; margin-left: auto; }
+  .assistant { background: #eef1f4; }
+  .recs { margin: 8px 0 0; padding-left: 18px; }
+  form { display: flex; gap: 8px; margin-top: 12px; }
+  input { flex: 1; padding: 10px; border: 1px solid #c3cbd3; border-radius: 6px; font-size: 1rem; }
+  button { padding: 10px 16px; border: 0; border-radius: 6px; background: #1a5fd0; color: #fff; font-size: 1rem; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .hint { font-size: .85rem; color: #5b6773; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SHL Assessment Recommender</h1>
+  <p class="hint">Describe the role you are hiring for. The first reply can take a minute if the server was asleep.</p>
+  <div id="log"></div>
+  <form id="form">
+    <input id="input" placeholder="e.g. I'm hiring a mid-level data analyst" autocomplete="off" required>
+    <button id="send">Send</button>
+  </form>
+</main>
+<script>
+const log = document.getElementById("log");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const history = [];
+
+function add(role, text, recs) {
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.textContent = text;
+  if (recs && recs.length) {
+    const ul = document.createElement("ul");
+    ul.className = "recs";
+    for (const r of recs) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.textContent = r.name;
+      if (/^https?:\/\//.test(r.url)) { a.href = r.url; a.target = "_blank"; a.rel = "noopener"; }
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(" (" + r.test_type + ")"));
+      ul.appendChild(li);
+    }
+    div.appendChild(ul);
+  }
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  history.push({ role: "user", content: text });
+  add("user", text);
+  send.disabled = true;
+  try {
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history }),
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    history.push({ role: "assistant", content: data.reply });
+    add("assistant", data.reply, data.recommendations);
+    if (data.end_of_conversation) { history.length = 0; }
+  } catch (err) {
+    history.pop();
+    add("assistant", "Request failed (" + err.message + "). Please try again.");
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+});
+</script>
+</body>
+</html>

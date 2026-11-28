@@ -109,7 +109,7 @@ class TestAssessmentStoreLifecycle:
 # --- Search tests ---
 
 
-class TestFaissSearch:
+class TestTfidfSearch:
     def test_returns_results(self, built_store):
         results = built_store.search("programming test")
         assert len(results) > 0
@@ -155,14 +155,14 @@ class TestBm25Search:
         assert results == []
 
 
-class TestFaissSearchMethod:
+class TestTfidfSearchMethod:
     def test_returns_tuples_with_scores(self, built_store):
-        results = built_store.search_faiss("coding skills")
+        results = built_store.search_tfidf("coding skills")
         assert len(results) > 0
         assert all(isinstance(r, tuple) and len(r) == 2 for r in results)
 
     def test_scores_are_floats(self, built_store):
-        results = built_store.search_faiss("personality traits")
+        results = built_store.search_tfidf("personality traits")
         for _, score in results:
             assert isinstance(score, float)
 
@@ -198,10 +198,10 @@ class TestRRFFusionCorrectness:
     """Tests verifying Reciprocal Rank Fusion ranks items correctly."""
 
     def test_item_ranked_by_both_systems_ranks_higher(self, built_store):
-        """An item appearing in both FAISS and BM25 results should rank
+        """An item appearing in both TF-IDF and BM25 results should rank
         higher than one appearing in only one retriever's results."""
         # "Verbal Reasoning" query: both keyword "verbal reasoning" (BM25 exact match)
-        # and semantics (FAISS) should boost "Verbal Reasoning" to top
+        # and semantics (TF-IDF) should boost "Verbal Reasoning" to top
         results = built_store.search("verbal reasoning")
         assert len(results) > 0
         assert results[0].name == "Verbal Reasoning"
@@ -215,10 +215,10 @@ class TestRRFFusionCorrectness:
             description="Found by both",
         )
         a2 = Assessment(
-            name="Only FAISS",
-            url="https://example.com/faiss-only",
+            name="Only TF-IDF",
+            url="https://example.com/tfidf-only",
             test_type="Type",
-            description="Found by FAISS only",
+            description="Found by TF-IDF only",
         )
         a3 = Assessment(
             name="Only BM25",
@@ -229,17 +229,17 @@ class TestRRFFusionCorrectness:
 
         store = AssessmentStore([])
 
-        # a1 appears rank 1 in both lists; a2 only in FAISS, a3 only in BM25
-        faiss_results = [(a1, 0.95), (a2, 0.80)]
+        # a1 appears rank 1 in both lists; a2 only in TF-IDF, a3 only in BM25
+        tfidf_results = [(a1, 0.95), (a2, 0.80)]
         bm25_results = [(a1, 5.0), (a3, 3.0)]
 
-        fused = store._rrf_fusion(faiss_results, bm25_results, k=3)
+        fused = store._rrf_fusion(tfidf_results, bm25_results, k=3)
 
         # a1 should be ranked first since it appears in both lists
         assert fused[0].name == "Both Systems"
         # a2 and a3 should both appear but after a1
         remaining_names = {a.name for a in fused[1:]}
-        assert "Only FAISS" in remaining_names
+        assert "Only TF-IDF" in remaining_names
         assert "Only BM25" in remaining_names
 
 
@@ -312,7 +312,7 @@ class TestSearchEdgeCases:
 
     def test_search_returns_assessment_objects(self, built_store):
         """Hybrid search() should return Assessment objects, not tuples."""
-        results = built_store.search("test")
+        results = built_store.search("reasoning")
         assert len(results) > 0
         for item in results:
             assert isinstance(item, Assessment)

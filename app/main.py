@@ -4,14 +4,17 @@ This module defines the FastAPI app instance, CORS middleware configuration,
 the startup/shutdown lifecycle, and the two API endpoints:
 - GET /health: readiness check
 - POST /chat: conversation processing
+- GET /: static demo chat page
 """
 
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from app.agent import Agent
 from app.catalog.loader import load_catalog
@@ -66,6 +69,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+_INDEX_FILE = Path(__file__).parent / "static" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+async def index():
+    """Serve the demo chat page."""
+    return FileResponse(_INDEX_FILE)
 
 
 @app.get("/health")

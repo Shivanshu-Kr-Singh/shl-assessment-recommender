@@ -26,15 +26,15 @@ class TestLLMClientInit:
 
         assert client.primary == "groq"
         assert client.fallback == "gemini"
-        assert client.primary_model == "llama-3.1-8b-instant"
-        assert client.fallback_model == "gemini-1.5-flash"
+        assert client.primary_model == "openai/gpt-oss-20b"
+        assert client.fallback_model == "gemini-2.5-flash"
 
     def test_initialization_from_env_vars(self, monkeypatch):
         """LLMClient reads configuration from environment variables."""
         monkeypatch.setenv("PRIMARY_LLM", "gemini")
         monkeypatch.setenv("FALLBACK_LLM", "groq")
-        monkeypatch.setenv("PRIMARY_MODEL", "gemini-1.5-flash")
-        monkeypatch.setenv("FALLBACK_MODEL", "llama-3.1-8b-instant")
+        monkeypatch.setenv("PRIMARY_MODEL", "gemini-2.5-flash")
+        monkeypatch.setenv("FALLBACK_MODEL", "openai/gpt-oss-20b")
         monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
@@ -42,8 +42,8 @@ class TestLLMClientInit:
 
         assert client.primary == "gemini"
         assert client.fallback == "groq"
-        assert client.primary_model == "gemini-1.5-flash"
-        assert client.fallback_model == "llama-3.1-8b-instant"
+        assert client.primary_model == "gemini-2.5-flash"
+        assert client.fallback_model == "openai/gpt-oss-20b"
         assert client.groq_api_key == "test-groq-key"
         assert client.gemini_api_key == "test-gemini-key"
 
@@ -52,14 +52,14 @@ class TestLLMClientInit:
         client = LLMClient(
             primary="gemini",
             fallback="groq",
-            primary_model="gemini-1.5-flash",
-            fallback_model="llama-3.1-8b-instant",
+            primary_model="gemini-2.5-flash",
+            fallback_model="openai/gpt-oss-20b",
         )
 
         assert client.primary == "gemini"
         assert client.fallback == "groq"
-        assert client.primary_model == "gemini-1.5-flash"
-        assert client.fallback_model == "llama-3.1-8b-instant"
+        assert client.primary_model == "gemini-2.5-flash"
+        assert client.fallback_model == "openai/gpt-oss-20b"
 
     def test_api_keys_loaded_from_env(self, monkeypatch):
         """LLMClient loads API keys from environment."""
@@ -376,7 +376,7 @@ class TestCallGroq:
 
         assert result == "Hello from Groq!"
         mock_groq_instance.chat.completions.create.assert_awaited_once_with(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": "You are helpful."},
                 {"role": "user", "content": "Hi"},
@@ -422,7 +422,7 @@ class TestCallGroq:
         """_call_groq uses primary_model when groq is the primary provider."""
         monkeypatch.setenv("GROQ_API_KEY", "test-key")
 
-        client = LLMClient(primary="groq", primary_model="llama-3.1-8b-instant")
+        client = LLMClient(primary="groq", primary_model="openai/gpt-oss-20b")
 
         mock_response = MagicMock()
         mock_response.choices = [MagicMock()]
@@ -440,7 +440,7 @@ class TestCallGroq:
             )
 
         call_args = mock_groq_instance.chat.completions.create.call_args
-        assert call_args.kwargs["model"] == "llama-3.1-8b-instant"
+        assert call_args.kwargs["model"] == "openai/gpt-oss-20b"
 
     @pytest.mark.asyncio
     async def test_call_groq_uses_fallback_model_when_not_primary(self, monkeypatch):
@@ -450,8 +450,8 @@ class TestCallGroq:
         client = LLMClient(
             primary="gemini",
             fallback="groq",
-            primary_model="gemini-1.5-flash",
-            fallback_model="llama-3.1-8b-instant",
+            primary_model="gemini-2.5-flash",
+            fallback_model="openai/gpt-oss-20b",
         )
 
         mock_response = MagicMock()
@@ -470,7 +470,7 @@ class TestCallGroq:
             )
 
         call_args = mock_groq_instance.chat.completions.create.call_args
-        assert call_args.kwargs["model"] == "llama-3.1-8b-instant"
+        assert call_args.kwargs["model"] == "openai/gpt-oss-20b"
 
     @pytest.mark.asyncio
     async def test_call_groq_raises_rate_limit_error(self, monkeypatch):
@@ -584,7 +584,7 @@ class TestCallGemini:
         """_call_gemini returns response text on successful API call."""
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
-        client = LLMClient(primary="gemini", primary_model="gemini-1.5-flash")
+        client = LLMClient(primary="gemini", primary_model="gemini-2.5-flash")
 
         mock_response = MagicMock()
         mock_response.text = "Hello from Gemini!"
@@ -606,7 +606,7 @@ class TestCallGemini:
         assert result == "Hello from Gemini!"
         mock_configure.assert_called_once_with(api_key="test-gemini-key")
         mock_model_cls.assert_called_once_with(
-            model_name="gemini-1.5-flash",
+            model_name="gemini-2.5-flash",
             system_instruction="You are helpful.",
         )
 
@@ -615,7 +615,7 @@ class TestCallGemini:
         """_call_gemini converts 'assistant' role to 'model' for Gemini format."""
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
-        client = LLMClient(primary="gemini", primary_model="gemini-1.5-flash")
+        client = LLMClient(primary="gemini", primary_model="gemini-2.5-flash")
 
         mock_response = MagicMock()
         mock_response.text = "Response"
@@ -654,7 +654,7 @@ class TestCallGemini:
         """_call_gemini uses primary_model when gemini is the primary provider."""
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
-        client = LLMClient(primary="gemini", primary_model="gemini-1.5-flash")
+        client = LLMClient(primary="gemini", primary_model="gemini-2.5-flash")
 
         mock_response = MagicMock()
         mock_response.text = "Response"
@@ -673,7 +673,7 @@ class TestCallGemini:
             )
 
         mock_model_cls.assert_called_once_with(
-            model_name="gemini-1.5-flash",
+            model_name="gemini-2.5-flash",
             system_instruction="prompt",
         )
 
@@ -685,8 +685,8 @@ class TestCallGemini:
         client = LLMClient(
             primary="groq",
             fallback="gemini",
-            primary_model="llama-3.1-8b-instant",
-            fallback_model="gemini-1.5-flash",
+            primary_model="openai/gpt-oss-20b",
+            fallback_model="gemini-2.5-flash",
         )
 
         mock_response = MagicMock()
@@ -706,7 +706,7 @@ class TestCallGemini:
             )
 
         mock_model_cls.assert_called_once_with(
-            model_name="gemini-1.5-flash",
+            model_name="gemini-2.5-flash",
             system_instruction="prompt",
         )
 
@@ -717,7 +717,7 @@ class TestCallGemini:
 
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
-        client = LLMClient(primary="gemini", primary_model="gemini-1.5-flash")
+        client = LLMClient(primary="gemini", primary_model="gemini-2.5-flash")
 
         def fake_generate_content(messages):
             raise ResourceExhausted("Quota exceeded")
@@ -740,7 +740,7 @@ class TestCallGemini:
 
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
-        client = LLMClient(primary="gemini", primary_model="gemini-1.5-flash")
+        client = LLMClient(primary="gemini", primary_model="gemini-2.5-flash")
 
         def fake_generate_content(messages):
             raise GoogleAPIError("API error")
@@ -761,7 +761,7 @@ class TestCallGemini:
         """_call_gemini re-raises ValueError when response is blocked."""
         monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
 
-        client = LLMClient(primary="gemini", primary_model="gemini-1.5-flash")
+        client = LLMClient(primary="gemini", primary_model="gemini-2.5-flash")
 
         def fake_generate_content(messages):
             raise ValueError("Response was blocked due to safety settings")
