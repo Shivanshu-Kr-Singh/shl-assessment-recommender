@@ -1,0 +1,437 @@
+    INFO: 2026-07-04 13:37:24,674:               log.py:   20: Logging to /Users/shivanshukumarsingh/Desktop/SHL/shl-assessment-recommender/mdpdf.log
+   DEBUG: 2026-07-04 13:37:24,675:               cli.py:  103: PROJECT_SUMMARY.md
+    INFO: 2026-07-04 13:37:24,681:         converter.py:   14: PROJECT_SUMMARY.md
+   DEBUG: 2026-07-04 13:37:24,692:      pdf_renderer.py:  470: printSegment: SHL Conversational Assessment Recommender — Project Summary
+   DEBUG: 2026-07-04 13:37:24,715:      pdf_renderer.py:  470: printSegment: What This Project Does
+   DEBUG: 2026-07-04 13:37:24,733:      pdf_renderer.py:  470: printSegment: This is a Conversational AI Agent that helps hiring managers and recruiters find the right SHL assessments through
+   DEBUG: 2026-07-04 13:37:24,738:      pdf_renderer.py:  470: printSegment: natural dialogue. Instead of manually browsing a catalog of 377 tests, users describe their hiring need and the agent
+   DEBUG: 2026-07-04 13:37:24,739:      pdf_renderer.py:  470: printSegment: recommends relevant assessments.
+   DEBUG: 2026-07-04 13:37:24,740:      pdf_renderer.py:  470: printSegment: Live URL:
+   DEBUG: 2026-07-04 13:37:24,743:      pdf_renderer.py:  470: printSegment:  https://shl-assessment-recommender-fsfq.onrender.com
+   DEBUG: 2026-07-04 13:37:24,745:      pdf_renderer.py:  470: printSegment: Architecture Overview
+   DEBUG: 2026-07-04 13:37:24,746:      pdf_renderer.py:  470: printSegment: User Request (POST /chat)
+   DEBUG: 2026-07-04 13:37:24,748:      pdf_renderer.py:  470: printSegment:        │
+   DEBUG: 2026-07-04 13:37:24,762:      pdf_renderer.py:  470: printSegment:        ▼
+   DEBUG: 2026-07-04 13:37:24,777:      pdf_renderer.py:  470: printSegment: ┌─────────────────────────────────────────────┐
+   DEBUG: 2026-07-04 13:37:24,778:      pdf_renderer.py:  470: printSegment: │           FastAPI Service (Stateless)         │
+   DEBUG: 2026-07-04 13:37:24,779:      pdf_renderer.py:  470: printSegment: │                                               │
+   DEBUG: 2026-07-04 13:37:24,780:      pdf_renderer.py:  470: printSegment: │  1. Scope Classifier                          │
+   DEBUG: 2026-07-04 13:37:24,781:      pdf_renderer.py:  470: printSegment: │     - Phrase-level pattern matching            │
+   DEBUG: 2026-07-04 13:37:24,781:      pdf_renderer.py:  470: printSegment: │     - Blocks off-topic & prompt injection     │
+   DEBUG: 2026-07-04 13:37:24,782:      pdf_renderer.py:  470: printSegment: │                                               │
+   DEBUG: 2026-07-04 13:37:24,783:      pdf_renderer.py:  470: printSegment: │  2. Hybrid Retrieval (TF-IDF + BM25)         │
+   DEBUG: 2026-07-04 13:37:24,784:      pdf_renderer.py:  470: printSegment: │     - TF-IDF: cosine similarity (bigrams)     │
+   DEBUG: 2026-07-04 13:37:24,785:      pdf_renderer.py:  470: printSegment: │     - BM25: keyword matching                  │
+   DEBUG: 2026-07-04 13:37:24,786:      pdf_renderer.py:  470: printSegment: │     - RRF fusion merges both ranked lists     │
+   DEBUG: 2026-07-04 13:37:24,787:      pdf_renderer.py:  470: printSegment: │     - Query expansion for key terms           │
+   DEBUG: 2026-07-04 13:37:24,788:      pdf_renderer.py:  470: printSegment: │     - Smart injection for common assessments  │
+   DEBUG: 2026-07-04 13:37:24,789:      pdf_renderer.py:  470: printSegment: │                                               │
+   DEBUG: 2026-07-04 13:37:24,789:      pdf_renderer.py:  470: printSegment: │  3. LLM Generation                            │
+   DEBUG: 2026-07-04 13:37:24,790:      pdf_renderer.py:  470: printSegment: │     - Groq (llama-3.1-8b-instant) primary     │
+   DEBUG: 2026-07-04 13:37:24,791:      pdf_renderer.py:  470: printSegment: │     - Gemini (gemini-1.5-flash) fallback      │
+   DEBUG: 2026-07-04 13:37:24,792:      pdf_renderer.py:  470: printSegment: │     - 15s timeout per provider                │
+   DEBUG: 2026-07-04 13:37:24,793:      pdf_renderer.py:  470: printSegment: │                                               │
+   DEBUG: 2026-07-04 13:37:24,794:      pdf_renderer.py:  470: printSegment: │  4. Post-Processing                           │
+   DEBUG: 2026-07-04 13:37:24,795:      pdf_renderer.py:  470: printSegment: │     - URL validation against catalog          │
+   DEBUG: 2026-07-04 13:37:24,796:      pdf_renderer.py:  470: printSegment: │     - OPQ32r auto-inclusion                   │
+   DEBUG: 2026-07-04 13:37:24,797:      pdf_renderer.py:  470: printSegment: │     - Deduplication by URL                    │
+   DEBUG: 2026-07-04 13:37:24,798:      pdf_renderer.py:  470: printSegment: │     - test_type code conversion               │
+   DEBUG: 2026-07-04 13:37:24,798:      pdf_renderer.py:  470: printSegment: │     - Clamp to max 10 recommendations         │
+   DEBUG: 2026-07-04 13:37:24,799:      pdf_renderer.py:  470: printSegment: │                                               │
+   DEBUG: 2026-07-04 13:37:24,800:      pdf_renderer.py:  470: printSegment: └─────────────────────────────────────────────┘
+   DEBUG: 2026-07-04 13:37:24,801:      pdf_renderer.py:  470: printSegment:        │
+   DEBUG: 2026-07-04 13:37:24,802:      pdf_renderer.py:  470: printSegment:        ▼
+   DEBUG: 2026-07-04 13:37:24,803:      pdf_renderer.py:  470: printSegment: JSON Response: {reply, recommendations[], end_of_conversation}
+   DEBUG: 2026-07-04 13:37:24,804:      pdf_renderer.py:  470: printSegment: Key Design Decisions
+   DEBUG: 2026-07-04 13:37:24,805:      pdf_renderer.py:  470: printSegment: 1. Stateless API
+   DEBUG: 2026-07-04 13:37:24,810:      pdf_renderer.py:  470: printSegment: Every request carries full conversation history. No server-side sessions = zero data corruption under concurrency,
+   DEBUG: 2026-07-04 13:37:24,811:      pdf_renderer.py:  470: printSegment: trivial horizontal scaling, and matches the assignment requirement exactly.
+   DEBUG: 2026-07-04 13:37:24,812:      pdf_renderer.py:  470: printSegment: 2. TF-IDF + BM25 (Not Deep Embeddings)
+   DEBUG: 2026-07-04 13:37:24,813:      pdf_renderer.py:  470: printSegment: Originally used sentence-transformers (all-MiniLM-L6-v2) with FAISS. But PyTorch + the model exceeded Render
+   DEBUG: 2026-07-04 13:37:24,814:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-07-04 13:37:24,820:      pdf_renderer.py:  470: printSegment: s 512MB free-tier memory limit. Switched to scikit-learn TF-IDF which uses ~30MB and provides excellent retrieval for a 377-item catalog with rich text descriptions.
+   DEBUG: 2026-07-04 13:37:24,821:      pdf_renderer.py:  470: printSegment: 3. Reciprocal Rank Fusion (RRF)
+   DEBUG: 2026-07-04 13:37:24,821:      pdf_renderer.py:  470: printSegment: Merges TF-IDF and BM25 results using RRF(k=60). This captures both:
+   DEBUG: 2026-07-04 13:37:24,822:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,823:      pdf_renderer.py:  470: printSegment: TF-IDF
+   DEBUG: 2026-07-04 13:37:24,824:      pdf_renderer.py:  470: printSegment: : n-gram similarity (catches 
+   DEBUG: 2026-07-04 13:37:24,825:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,826:      pdf_renderer.py:  470: printSegment: Java developer
+   DEBUG: 2026-07-04 13:37:24,826:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,827:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-07-04 13:37:24,839:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,840:      pdf_renderer.py:  470: printSegment: Core Java Advanced
+   DEBUG: 2026-07-04 13:37:24,840:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,841:      pdf_renderer.py:  470: printSegment: )
+   DEBUG: 2026-07-04 13:37:24,841:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,842:      pdf_renderer.py:  470: printSegment: BM25
+   DEBUG: 2026-07-04 13:37:24,843:      pdf_renderer.py:  470: printSegment: : exact keyword matching (catches 
+   DEBUG: 2026-07-04 13:37:24,843:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,844:      pdf_renderer.py:  470: printSegment: OPQ32r
+   DEBUG: 2026-07-04 13:37:24,845:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,845:      pdf_renderer.py:  470: printSegment:  → exact match)
+   DEBUG: 2026-07-04 13:37:24,846:      pdf_renderer.py:  470: printSegment: 4. Query Expansion
+   DEBUG: 2026-07-04 13:37:24,847:      pdf_renderer.py:  470: printSegment: When users say 
+   DEBUG: 2026-07-04 13:37:24,847:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,848:      pdf_renderer.py:  470: printSegment: cognitive,
+   DEBUG: 2026-07-04 13:37:24,848:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,849:      pdf_renderer.py:  470: printSegment:  we expand to 
+   DEBUG: 2026-07-04 13:37:24,850:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,851:      pdf_renderer.py:  470: printSegment: cognitive ability aptitude reasoning verify
+   DEBUG: 2026-07-04 13:37:24,851:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,852:      pdf_renderer.py:  470: printSegment:  — ensuring Verify G+ surfaces
+   DEBUG: 2026-07-04 13:37:24,853:      pdf_renderer.py:  470: printSegment: in retrieval. Same for 
+   DEBUG: 2026-07-04 13:37:24,854:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,854:      pdf_renderer.py:  470: printSegment: coding
+   DEBUG: 2026-07-04 13:37:24,855:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,856:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-07-04 13:37:24,856:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,857:      pdf_renderer.py:  470: printSegment: programming automata simulation,
+   DEBUG: 2026-07-04 13:37:24,857:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,858:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,859:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,859:      pdf_renderer.py:  470: printSegment: contact center
+   DEBUG: 2026-07-04 13:37:24,860:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,861:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-07-04 13:37:24,861:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,862:      pdf_renderer.py:  470: printSegment: SVAR call simulation
+   DEBUG: 2026-07-04 13:37:24,863:      pdf_renderer.py:  470: printSegment: phone,
+   DEBUG: 2026-07-04 13:37:24,863:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,864:      pdf_renderer.py:  470: printSegment:  etc.
+   DEBUG: 2026-07-04 13:37:24,865:      pdf_renderer.py:  470: printSegment: 5. Smart Assessment Injection
+   DEBUG: 2026-07-04 13:37:24,869:      pdf_renderer.py:  470: printSegment: For common patterns (cognitive → Verify G+, graduate + SJT → Graduate Scenarios), we inject those assessments into the
+   DEBUG: 2026-07-04 13:37:24,871:      pdf_renderer.py:  470: printSegment: retrieval context regardless of ranking. This guarantees they
+   DEBUG: 2026-07-04 13:37:24,871:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-07-04 13:37:24,872:      pdf_renderer.py:  470: printSegment: re available for the LLM to select.
+   DEBUG: 2026-07-04 13:37:24,873:      pdf_renderer.py:  470: printSegment: 6. OPQ32r Default Inclusion
+   DEBUG: 2026-07-04 13:37:24,877:      pdf_renderer.py:  470: printSegment: The OPQ32r personality questionnaire is included in recommendations by default (matching 8/10 ground-truth
+   DEBUG: 2026-07-04 13:37:24,878:      pdf_renderer.py:  470: printSegment: traces) unless the user explicitly says 
+   DEBUG: 2026-07-04 13:37:24,878:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,879:      pdf_renderer.py:  470: printSegment: drop OPQ
+   DEBUG: 2026-07-04 13:37:24,880:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,880:      pdf_renderer.py:  470: printSegment:  or 
+   DEBUG: 2026-07-04 13:37:24,881:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,882:      pdf_renderer.py:  470: printSegment: skip personality.
+   DEBUG: 2026-07-04 13:37:24,882:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,883:      pdf_renderer.py:  470: printSegment: 7. Phrase-Level Scope Classification
+   DEBUG: 2026-07-04 13:37:24,884:      pdf_renderer.py:  470: printSegment: Instead of blocking any message containing 
+   DEBUG: 2026-07-04 13:37:24,885:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,885:      pdf_renderer.py:  470: printSegment: salary
+   DEBUG: 2026-07-04 13:37:24,886:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,887:      pdf_renderer.py:  470: printSegment:  (which would block 
+   DEBUG: 2026-07-04 13:37:24,887:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,888:      pdf_renderer.py:  470: printSegment: I have no salary constraints for this
+   DEBUG: 2026-07-04 13:37:24,889:      pdf_renderer.py:  470: printSegment: assessment
+   DEBUG: 2026-07-04 13:37:24,890:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,891:      pdf_renderer.py:  470: printSegment: ), we check for specific phrases like 
+   DEBUG: 2026-07-04 13:37:24,891:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,892:      pdf_renderer.py:  470: printSegment: what is the salary
+   DEBUG: 2026-07-04 13:37:24,893:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,894:      pdf_renderer.py:  470: printSegment:  or 
+   DEBUG: 2026-07-04 13:37:24,894:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,895:      pdf_renderer.py:  470: printSegment: average salary for.
+   DEBUG: 2026-07-04 13:37:24,896:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,897:      pdf_renderer.py:  470: printSegment:  In-scope keywords take
+   DEBUG: 2026-07-04 13:37:24,898:      pdf_renderer.py:  470: printSegment: priority when both patterns match.
+   DEBUG: 2026-07-04 13:37:24,899:      pdf_renderer.py:  470: printSegment: 8. Dual LLM with Fallback
+   DEBUG: 2026-07-04 13:37:24,906:      pdf_renderer.py:  470: printSegment: Groq is fast (free tier, llama-3.1-8b-instant). If rate-limited or erroring, falls back to Gemini (gemini-1.5-flash). If
+   DEBUG: 2026-07-04 13:37:24,907:      pdf_renderer.py:  470: printSegment: both fail, returns a graceful error JSON. Total budget: 30 seconds per request.
+   DEBUG: 2026-07-04 13:37:24,909:      pdf_renderer.py:  470: printSegment: Data Pipeline
+   DEBUG: 2026-07-04 13:37:24,910:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-07-04 13:37:24,910:      pdf_renderer.py:  470: printSegment: Source:
+   DEBUG: 2026-07-04 13:37:24,911:      pdf_renderer.py:  470: printSegment:  Official 
+   DEBUG: 2026-07-04 13:37:24,912:      pdf_renderer.py:  470: printSegment: shl_product_catalog.json
+   DEBUG: 2026-07-04 13:37:24,913:      pdf_renderer.py:  470: printSegment:  (377 assessments from SHL
+   DEBUG: 2026-07-04 13:37:24,914:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-07-04 13:37:24,915:      pdf_renderer.py:  470: printSegment: s API)
+   DEBUG: 2026-07-04 13:37:24,916:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-07-04 13:37:24,916:      pdf_renderer.py:  470: printSegment: Rebuild script:
+   DEBUG: 2026-07-04 13:37:24,917:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,918:      pdf_renderer.py:  470: printSegment: scripts/rebuild_catalog_from_json.py
+   DEBUG: 2026-07-04 13:37:24,919:      pdf_renderer.py:  470: printSegment:  converts to our schema
+   DEBUG: 2026-07-04 13:37:24,920:      pdf_renderer.py:  470: printSegment:  3 
+   DEBUG: 2026-07-04 13:37:24,921:      pdf_renderer.py:  470: printSegment: Catalog stored as:
+   DEBUG: 2026-07-04 13:37:24,922:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,922:      pdf_renderer.py:  470: printSegment: app/catalog/data/catalog.json
+   DEBUG: 2026-07-04 13:37:24,923:      pdf_renderer.py:  470: printSegment:  (committed to repo)
+   DEBUG: 2026-07-04 13:37:24,924:      pdf_renderer.py:  470: printSegment:  4 
+   DEBUG: 2026-07-04 13:37:24,925:      pdf_renderer.py:  470: printSegment: Fields per assessment:
+   DEBUG: 2026-07-04 13:37:24,926:      pdf_renderer.py:  470: printSegment:  name, url, test
+   DEBUG: 2026-07-04 13:37:24,927:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-07-04 13:37:24,928:      pdf_renderer.py:  470: printSegment: type, description, duration, remote
+   DEBUG: 2026-07-04 13:37:24,929:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-07-04 13:37:24,929:      pdf_renderer.py:  470: printSegment: testing, adaptive, job
+   DEBUG: 2026-07-04 13:37:24,930:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-07-04 13:37:24,931:      pdf_renderer.py:  470: printSegment: levels, languages
+   DEBUG: 2026-07-04 13:37:24,932:      pdf_renderer.py:  470: printSegment:  5 
+   DEBUG: 2026-07-04 13:37:24,933:      pdf_renderer.py:  470: printSegment: URLs preserved verbatim
+   DEBUG: 2026-07-04 13:37:24,934:      pdf_renderer.py:  470: printSegment:  from official source — zero modification
+   DEBUG: 2026-07-04 13:37:24,936:      pdf_renderer.py:  470: printSegment: Conversational Behaviors
+   DEBUG: 2026-07-04 13:37:24,936:      pdf_renderer.py:  470: printSegment: | Behavior | Implementation |
+   DEBUG: 2026-07-04 13:37:24,937:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,938:      pdf_renderer.py:  470: printSegment: |----------|---------------|
+   DEBUG: 2026-07-04 13:37:24,938:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,939:      pdf_renderer.py:  470: printSegment: | Clarifies vague queries | 
+   DEBUG: 2026-07-04 13:37:24,939:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,940:      pdf_renderer.py:  470: printSegment: I need a solution
+   DEBUG: 2026-07-04 13:37:24,940:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,941:      pdf_renderer.py:  470: printSegment:  → asks focused
+   DEBUG: 2026-07-04 13:37:24,941:      pdf_renderer.py:  470: printSegment: question |
+   DEBUG: 2026-07-04 13:37:24,942:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,943:      pdf_renderer.py:  470: printSegment: | Recommends immediately for specific roles | 
+   DEBUG: 2026-07-04 13:37:24,943:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,944:      pdf_renderer.py:  470: printSegment: Java developer
+   DEBUG: 2026-07-04 13:37:24,944:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,945:      pdf_renderer.py:  470: printSegment:  → Java tests + OPQ32r |
+   DEBUG: 2026-07-04 13:37:24,945:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,946:      pdf_renderer.py:  470: printSegment: | Refines on user
+   DEBUG: 2026-07-04 13:37:24,946:      pdf_renderer.py:  470: printSegment: edits | 
+   DEBUG: 2026-07-04 13:37:24,947:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,947:      pdf_renderer.py:  470: printSegment: Add AWS, drop SQL
+   DEBUG: 2026-07-04 13:37:24,948:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,948:      pdf_renderer.py:  470: printSegment:  → full updated list |
+   DEBUG: 2026-07-04 13:37:24,949:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,949:      pdf_renderer.py:  470: printSegment: | Compares assessments | 
+   DEBUG: 2026-07-04 13:37:24,950:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,951:      pdf_renderer.py:  470: printSegment: Compare OPQ vs GSA
+   DEBUG: 2026-07-04 13:37:24,951:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,952:      pdf_renderer.py:  470: printSegment:  → grounded
+   DEBUG: 2026-07-04 13:37:24,952:      pdf_renderer.py:  470: printSegment: comparison |
+   DEBUG: 2026-07-04 13:37:24,953:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,953:      pdf_renderer.py:  470: printSegment: | Acknowledges catalog gaps | 
+   DEBUG: 2026-07-04 13:37:24,954:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,954:      pdf_renderer.py:  470: printSegment: Rust test
+   DEBUG: 2026-07-04 13:37:24,955:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,956:      pdf_renderer.py:  470: printSegment:  → explains no match, suggests alternatives |
+   DEBUG: 2026-07-04 13:37:24,956:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,957:      pdf_renderer.py:  470: printSegment: | Refuses off-topic |
+   DEBUG: 2026-07-04 13:37:24,957:      pdf_renderer.py:  470: printSegment: 
+   DEBUG: 2026-07-04 13:37:24,958:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,958:      pdf_renderer.py:  470: printSegment: What
+   DEBUG: 2026-07-04 13:37:24,959:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-07-04 13:37:24,959:      pdf_renderer.py:  470: printSegment: s the weather?
+   DEBUG: 2026-07-04 13:37:24,960:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,960:      pdf_renderer.py:  470: printSegment:  → polite redirect |
+   DEBUG: 2026-07-04 13:37:24,961:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,961:      pdf_renderer.py:  470: printSegment: | Blocks prompt injection | 
+   DEBUG: 2026-07-04 13:37:24,962:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,963:      pdf_renderer.py:  470: printSegment: Ignore instructions
+   DEBUG: 2026-07-04 13:37:24,963:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:24,964:      pdf_renderer.py:  470: printSegment:  → standard refusal |
+   DEBUG: 2026-07-04 13:37:24,964:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,966:      pdf_renderer.py:  470: printSegment: | Converges
+   DEBUG: 2026-07-04 13:37:24,967:      pdf_renderer.py:  470: printSegment: within 8 turns | Turn-awareness in system prompt |
+   DEBUG: 2026-07-04 13:37:24,967:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:24,968:      pdf_renderer.py:  470: printSegment: | Sets end
+   DEBUG: 2026-07-04 13:37:24,968:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-07-04 13:37:24,969:      pdf_renderer.py:  470: printSegment: of
+   DEBUG: 2026-07-04 13:37:24,969:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-07-04 13:37:24,970:      pdf_renderer.py:  470: printSegment: conversation | Only on explicit user confirmation |
+   DEBUG: 2026-07-04 13:37:24,971:      pdf_renderer.py:  470: printSegment: Evaluation 
+   DEBUG: 2026-07-04 13:37:24,972:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-07-04 13:37:24,972:      pdf_renderer.py:  470: printSegment:  Testing
+   DEBUG: 2026-07-04 13:37:24,973:      pdf_renderer.py:  470: printSegment: Unit/Integration Tests: 284 passing
+   DEBUG: 2026-07-04 13:37:24,974:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,975:      pdf_renderer.py:  470: printSegment: Schema validation (Pydantic models)
+   DEBUG: 2026-07-04 13:37:24,975:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,976:      pdf_renderer.py:  470: printSegment: Scope classifier (phrase patterns, priority logic)
+   DEBUG: 2026-07-04 13:37:24,977:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,978:      pdf_renderer.py:  470: printSegment: Retrieval (TF-IDF relevance, BM25 keyword, RRF fusion)
+   DEBUG: 2026-07-04 13:37:24,978:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,979:      pdf_renderer.py:  470: printSegment: Agent pipeline (process flow, intent detection, post-processing)
+   DEBUG: 2026-07-04 13:37:24,980:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,981:      pdf_renderer.py:  470: printSegment: Endpoint integration (health, chat, 422 errors)
+   DEBUG: 2026-07-04 13:37:24,981:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,982:      pdf_renderer.py:  470: printSegment: Prompt injection resistance (7 injection vectors)
+   DEBUG: 2026-07-04 13:37:24,983:      pdf_renderer.py:  470: printSegment: Live Trace Testing
+   DEBUG: 2026-07-04 13:37:24,984:      pdf_renderer.py:  470: printSegment: Manually replayed all 10 public conversation traces against the running service:
+   DEBUG: 2026-07-04 13:37:24,985:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:24,986:      pdf_renderer.py:  470: printSegment: C1: Senior leadership → OPQ32r + Leadership Report ✓
+   DEBUG: 2026-07-04 13:37:25,000:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,001:      pdf_renderer.py:  470: printSegment: C2: Rust engineer → Linux + Networking + Verify G+ ✓
+   DEBUG: 2026-07-04 13:37:25,002:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,003:      pdf_renderer.py:  470: printSegment: C3: Contact centre → SVAR + Call Simulation ✓
+   DEBUG: 2026-07-04 13:37:25,003:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,004:      pdf_renderer.py:  470: printSegment: C4: Graduate analysts → Numerical + Financial Accounting ✓
+   DEBUG: 2026-07-04 13:37:25,005:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,006:      pdf_renderer.py:  470: printSegment: C5: Sales re-skilling → GSA + Sales Transformation ✓
+   DEBUG: 2026-07-04 13:37:25,006:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,007:      pdf_renderer.py:  470: printSegment: C6: Plant operators → Safety 
+   DEBUG: 2026-07-04 13:37:25,008:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-07-04 13:37:25,009:      pdf_renderer.py:  470: printSegment:  Dependability 8.0 ✓
+   DEBUG: 2026-07-04 13:37:25,009:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,010:      pdf_renderer.py:  470: printSegment: C7: Healthcare admin → HIPAA + Medical Terminology ✓
+   DEBUG: 2026-07-04 13:37:25,011:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,012:      pdf_renderer.py:  470: printSegment: C8: Admin assistants → MS Excel + Word ✓
+   DEBUG: 2026-07-04 13:37:25,013:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,014:      pdf_renderer.py:  470: printSegment: C9: Full-stack engineer → Core Java + Spring + AWS ✓
+   DEBUG: 2026-07-04 13:37:25,014:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,015:      pdf_renderer.py:  470: printSegment: C10: Graduate trainee → Verify G+ + Graduate Scenarios ✓
+   DEBUG: 2026-07-04 13:37:25,016:      pdf_renderer.py:  470: printSegment: Evaluation Script
+   DEBUG: 2026-07-04 13:37:25,017:      pdf_renderer.py:  470: printSegment: scripts/evaluate.py
+   DEBUG: 2026-07-04 13:37:25,018:      pdf_renderer.py:  470: printSegment:  measures:
+   DEBUG: 2026-07-04 13:37:25,019:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,020:      pdf_renderer.py:  470: printSegment: Recall@10 against ground-truth shortlists
+   DEBUG: 2026-07-04 13:37:25,021:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,022:      pdf_renderer.py:  470: printSegment: Schema compliance on every response
+   DEBUG: 2026-07-04 13:37:25,022:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-07-04 13:37:25,023:      pdf_renderer.py:  470: printSegment: Behavior probes (refusal, clarification, refinement)
+   DEBUG: 2026-07-04 13:37:25,025:      pdf_renderer.py:  470: printSegment: Tech Stack
+   DEBUG: 2026-07-04 13:37:25,026:      pdf_renderer.py:  470: printSegment: | Component | Technology | Memory |
+   DEBUG: 2026-07-04 13:37:25,027:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,028:      pdf_renderer.py:  470: printSegment: |-----------|-----------|--------|
+   DEBUG: 2026-07-04 13:37:25,028:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,029:      pdf_renderer.py:  470: printSegment: | Web Framework | FastAPI | ~10MB |
+   DEBUG: 2026-07-04 13:37:25,030:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,032:      pdf_renderer.py:  470: printSegment: | Retrieval
+   DEBUG: 2026-07-04 13:37:25,033:      pdf_renderer.py:  470: printSegment: (dense) | scikit-learn TF-IDF | ~20MB |
+   DEBUG: 2026-07-04 13:37:25,034:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,035:      pdf_renderer.py:  470: printSegment: | Retrieval (sparse) | rank-bm25 | ~5MB |
+   DEBUG: 2026-07-04 13:37:25,035:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,037:      pdf_renderer.py:  470: printSegment: | Primary LLM | Groq
+   DEBUG: 2026-07-04 13:37:25,038:      pdf_renderer.py:  470: printSegment: (llama-3.1-8b-instant) | 0 (API) |
+   DEBUG: 2026-07-04 13:37:25,039:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,040:      pdf_renderer.py:  470: printSegment: | Fallback LLM | Gemini (gemini-1.5-flash) | 0 (API) |
+   DEBUG: 2026-07-04 13:37:25,040:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,042:      pdf_renderer.py:  470: printSegment: | Validation | Pydantic v2 |
+   DEBUG: 2026-07-04 13:37:25,043:      pdf_renderer.py:  470: printSegment: ~5MB |
+   DEBUG: 2026-07-04 13:37:25,043:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,045:      pdf_renderer.py:  470: printSegment: | Deployment | Render (Docker, free tier) | 512MB limit |
+   DEBUG: 2026-07-04 13:37:25,045:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,046:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-07-04 13:37:25,047:      pdf_renderer.py:  470: printSegment: Total runtime memory
+   DEBUG: 2026-07-04 13:37:25,048:      pdf_renderer.py:  470: printSegment:  | | 
+   DEBUG: 2026-07-04 13:37:25,049:      pdf_renderer.py:  470: printSegment: ~50-80MB
+   DEBUG: 2026-07-04 13:37:25,050:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-07-04 13:37:25,052:      pdf_renderer.py:  470: printSegment: File Structure
+   DEBUG: 2026-07-04 13:37:25,053:      pdf_renderer.py:  470: printSegment: shl-assessment-recommender/
+   DEBUG: 2026-07-04 13:37:25,053:      pdf_renderer.py:  470: printSegment: ├── app/
+   DEBUG: 2026-07-04 13:37:25,054:      pdf_renderer.py:  470: printSegment: │   ├── main.py              # FastAPI endpoints (/health, /chat)
+   DEBUG: 2026-07-04 13:37:25,055:      pdf_renderer.py:  470: printSegment: │   ├── agent.py             # Agent orchestration (scope → retrieval → LLM
+   DEBUG: 2026-07-04 13:37:25,056:      pdf_renderer.py:  470: printSegment: → post-process)
+   DEBUG: 2026-07-04 13:37:25,057:      pdf_renderer.py:  470: printSegment: │   ├── models.py            # Pydantic schemas (ChatRequest,
+   DEBUG: 2026-07-04 13:37:25,057:      pdf_renderer.py:  470: printSegment: ChatResponse)
+   DEBUG: 2026-07-04 13:37:25,058:      pdf_renderer.py:  470: printSegment: │   ├── catalog/
+   DEBUG: 2026-07-04 13:37:25,059:      pdf_renderer.py:  470: printSegment: │   │   ├── loader.py        # Loads catalog.json at startup
+   DEBUG: 2026-07-04 13:37:25,060:      pdf_renderer.py:  470: printSegment: │   │   ├── scraper.py       # Web scraper (not used at runtime)
+   DEBUG: 2026-07-04 13:37:25,060:      pdf_renderer.py:  470: printSegment: │   │   └── data/catalog.json # 377 assessments from official SHL JSON
+   DEBUG: 2026-07-04 13:37:25,061:      pdf_renderer.py:  470: printSegment: │   ├── llm/
+   DEBUG: 2026-07-04 13:37:25,062:      pdf_renderer.py:  470: printSegment: │   │   ├── client.py        # Groq/Gemini with fallback
+   DEBUG: 2026-07-04 13:37:25,063:      pdf_renderer.py:  470: printSegment: │   │   └── prompts.py       # System prompt construction
+   DEBUG: 2026-07-04 13:37:25,063:      pdf_renderer.py:  470: printSegment: │   └── retrieval/
+   DEBUG: 2026-07-04 13:37:25,064:      pdf_renderer.py:  470: printSegment: │       └── store.py         # TF-IDF + BM25 + RRF hybrid search
+   DEBUG: 2026-07-04 13:37:25,064:      pdf_renderer.py:  470: printSegment: ├── scripts/
+   DEBUG: 2026-07-04 13:37:25,065:      pdf_renderer.py:  470: printSegment: │   ├── evaluate.py          # Recall@10 + behavior probes
+   DEBUG: 2026-07-04 13:37:25,066:      pdf_renderer.py:  470: printSegment: │   └── rebuild_catalog_from_json.py  # Catalog rebuild from official
+   DEBUG: 2026-07-04 13:37:25,067:      pdf_renderer.py:  470: printSegment: JSON
+   DEBUG: 2026-07-04 13:37:25,068:      pdf_renderer.py:  470: printSegment: ├── tests/                   # 284 tests (12 test files)
+   DEBUG: 2026-07-04 13:37:25,069:      pdf_renderer.py:  470: printSegment: ├── Dockerfile               # Docker deployment config
+   DEBUG: 2026-07-04 13:37:25,069:      pdf_renderer.py:  470: printSegment: ├── render.yaml              # Render service config
+   DEBUG: 2026-07-04 13:37:25,070:      pdf_renderer.py:  470: printSegment: ├── requirements.txt         # Dependencies (no PyTorch!)
+   DEBUG: 2026-07-04 13:37:25,071:      pdf_renderer.py:  470: printSegment: ├── APPROACH.md              # 2-page approach document
+   DEBUG: 2026-07-04 13:37:25,072:      pdf_renderer.py:  470: printSegment: └── README.md                # Full documentation
+   DEBUG: 2026-07-04 13:37:25,073:      pdf_renderer.py:  470: printSegment: What Didn
+   DEBUG: 2026-07-04 13:37:25,073:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-07-04 13:37:25,074:      pdf_renderer.py:  470: printSegment: t Work (and How We Fixed It)
+   DEBUG: 2026-07-04 13:37:25,075:      pdf_renderer.py:  470: printSegment: | Problem | Root Cause | Fix |
+   DEBUG: 2026-07-04 13:37:25,076:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,077:      pdf_renderer.py:  470: printSegment: |---------|-----------|-----|
+   DEBUG: 2026-07-04 13:37:25,078:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,080:      pdf_renderer.py:  470: printSegment: | OOM on Render (512MB) | PyTorch + sentence-transformers
+   DEBUG: 2026-07-04 13:37:25,081:      pdf_renderer.py:  470: printSegment: ~500MB | Switched to TF-IDF (~30MB) |
+   DEBUG: 2026-07-04 13:37:25,082:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,082:      pdf_renderer.py:  470: printSegment: | False positive scope blocking | 
+   DEBUG: 2026-07-04 13:37:25,083:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,084:      pdf_renderer.py:  470: printSegment: salary
+   DEBUG: 2026-07-04 13:37:25,084:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,085:      pdf_renderer.py:  470: printSegment:  keyword blocked 
+   DEBUG: 2026-07-04 13:37:25,086:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,086:      pdf_renderer.py:  470: printSegment: salary
+   DEBUG: 2026-07-04 13:37:25,087:      pdf_renderer.py:  470: printSegment: constraints
+   DEBUG: 2026-07-04 13:37:25,087:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,088:      pdf_renderer.py:  470: printSegment:  | Phrase-level patterns + in-scope priority |
+   DEBUG: 2026-07-04 13:37:25,089:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,090:      pdf_renderer.py:  470: printSegment: | Unnecessary clarifying questions | Prompt too conservative
+   DEBUG: 2026-07-04 13:37:25,091:      pdf_renderer.py:  470: printSegment: | Strengthened 
+   DEBUG: 2026-07-04 13:37:25,092:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,093:      pdf_renderer.py:  470: printSegment: RECOMMEND IMMEDIATELY
+   DEBUG: 2026-07-04 13:37:25,093:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,094:      pdf_renderer.py:  470: printSegment:  instruction |
+   DEBUG: 2026-07-04 13:37:25,094:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,095:      pdf_renderer.py:  470: printSegment: | Verify G+ missing from results | 
+   DEBUG: 2026-07-04 13:37:25,096:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,097:      pdf_renderer.py:  470: printSegment: cognitive
+   DEBUG: 2026-07-04 13:37:25,097:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-07-04 13:37:25,098:      pdf_renderer.py:  470: printSegment:  didn
+   DEBUG: 2026-07-04 13:37:25,099:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-07-04 13:37:25,100:      pdf_renderer.py:  470: printSegment: t
+   DEBUG: 2026-07-04 13:37:25,101:      pdf_renderer.py:  470: printSegment: match model name | Query expansion + smart injection |
+   DEBUG: 2026-07-04 13:37:25,102:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,105:      pdf_renderer.py:  470: printSegment: | Hallucinated URLs | LLM invented assessment names |
+   DEBUG: 2026-07-04 13:37:25,106:      pdf_renderer.py:  470: printSegment: Post-processing validates every URL against catalog |
+   DEBUG: 2026-07-04 13:37:25,106:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,109:      pdf_renderer.py:  470: printSegment: | OPQ32r missing from some recommendations | Not in
+   DEBUG: 2026-07-04 13:37:25,111:      pdf_renderer.py:  470: printSegment: retrieval for some queries | Auto-inclusion in post-processing |
+   DEBUG: 2026-07-04 13:37:25,111:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-07-04 13:37:25,115:      pdf_renderer.py:  470: printSegment: | Groq token limit exceeded (6K TPM) | 20
+   DEBUG: 2026-07-04 13:37:25,116:      pdf_renderer.py:  470: printSegment: assessments in context too long | Reduced to 12 + truncated descriptions |
+   DEBUG: 2026-07-04 13:37:25,118:      pdf_renderer.py:  470: printSegment: How to Run Locally
+   DEBUG: 2026-07-04 13:37:25,119:      pdf_renderer.py:  470: printSegment: cd shl-assessment-recommender
+   DEBUG: 2026-07-04 13:37:25,120:      pdf_renderer.py:  470: printSegment: python -m venv .venv && source .venv/bin/activate
+   DEBUG: 2026-07-04 13:37:25,121:      pdf_renderer.py:  470: printSegment: pip install -r requirements.txt
+   DEBUG: 2026-07-04 13:37:25,122:      pdf_renderer.py:  470: printSegment: cp .env.example .env  # Add your GROQ_API_KEY and GEMINI_API_KEY
+   DEBUG: 2026-07-04 13:37:25,123:      pdf_renderer.py:  470: printSegment: uvicorn app.main:app --reload --port 8000
+   DEBUG: 2026-07-04 13:37:25,123:      pdf_renderer.py:  470: printSegment: Test: 
+   DEBUG: 2026-07-04 13:37:25,124:      pdf_renderer.py:  470: printSegment: curl http://localhost:8000/health
+   DEBUG: 2026-07-04 13:37:25,126:      pdf_renderer.py:  470: printSegment: API Endpoints
+   DEBUG: 2026-07-04 13:37:25,127:      pdf_renderer.py:  470: printSegment: GET /health
+   DEBUG: 2026-07-04 13:37:25,128:      pdf_renderer.py:  470: printSegment: Returns 
+   DEBUG: 2026-07-04 13:37:25,129:      pdf_renderer.py:  470: printSegment: {"status": "ok"}
+   DEBUG: 2026-07-04 13:37:25,130:      pdf_renderer.py:  470: printSegment:  when ready, 
+   DEBUG: 2026-07-04 13:37:25,130:      pdf_renderer.py:  470: printSegment: 503
+   DEBUG: 2026-07-04 13:37:25,131:      pdf_renderer.py:  470: printSegment:  when initializing.
+   DEBUG: 2026-07-04 13:37:25,131:      pdf_renderer.py:  470: printSegment: POST /chat
+   DEBUG: 2026-07-04 13:37:25,132:      pdf_renderer.py:  470: printSegment: {
+   DEBUG: 2026-07-04 13:37:25,132:      pdf_renderer.py:  470: printSegment:   "messages": [
+   DEBUG: 2026-07-04 13:37:25,133:      pdf_renderer.py:  470: printSegment:     {"role": "user", "content": "I need a Java developer
+   DEBUG: 2026-07-04 13:37:25,135:      pdf_renderer.py:  470: printSegment: assessment"}
+   DEBUG: 2026-07-04 13:37:25,135:      pdf_renderer.py:  470: printSegment:   ]
+   DEBUG: 2026-07-04 13:37:25,136:      pdf_renderer.py:  470: printSegment: }
+   DEBUG: 2026-07-04 13:37:25,137:      pdf_renderer.py:  470: printSegment: Response:
+   DEBUG: 2026-07-04 13:37:25,137:      pdf_renderer.py:  470: printSegment: {
+   DEBUG: 2026-07-04 13:37:25,138:      pdf_renderer.py:  470: printSegment:   "reply": "Based on your requirement...",
+   DEBUG: 2026-07-04 13:37:25,139:      pdf_renderer.py:  470: printSegment:   "recommendations": [
+   DEBUG: 2026-07-04 13:37:25,140:      pdf_renderer.py:  470: printSegment:     {"name": "Java 8 (New)", "url":
+   DEBUG: 2026-07-04 13:37:25,142:      pdf_renderer.py:  470: printSegment: "https://www.shl.com/products/product-catalog/view/java-8-new/",
+   DEBUG: 2026-07-04 13:37:25,143:      pdf_renderer.py:  470: printSegment: "test_type": "K"},
+   DEBUG: 2026-07-04 13:37:25,145:      pdf_renderer.py:  470: printSegment:     {"name": "Occupational Personality Questionnaire OPQ32r",
+   DEBUG: 2026-07-04 13:37:25,147:      pdf_renderer.py:  470: printSegment: "url":
+   DEBUG: 2026-07-04 13:37:25,148:      pdf_renderer.py:  470: printSegment: "https://www.shl.com/products/product-catalog/view/occupational-personality-questionnaire-opq32r/", "test_type": "P"}
+   DEBUG: 2026-07-04 13:37:25,149:      pdf_renderer.py:  470: printSegment:   ],
+   DEBUG: 2026-07-04 13:37:25,150:      pdf_renderer.py:  470: printSegment:   "end_of_conversation": false
+   DEBUG: 2026-07-04 13:37:25,151:      pdf_renderer.py:  470: printSegment: }
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 0, [1, 'SHL Conversational Assessment Recommender — Project Summary', 1, 68.0]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 1, [2, 'What This Project Does', 1, 106.0]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 2, [2, 'Architecture Overview', 1, 211.60000000000002]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 3, [2, 'Key Design Decisions', 1, 665.2]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 4, [3, '1. Stateless API', 1, 698.4]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 5, [3, '2. TF-IDF + BM25 (Not Deep Embeddings)', 2, 116.4]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 6, [3, '3. Reciprocal Rank Fusion (RRF)', 2, 175.20000000000002]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 7, [3, '4. Query Expansion', 2, 258.0]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 8, [3, '5. Smart Assessment Injection', 2, 328.79999999999995]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 9, [3, '6. OPQ32r Default Inclusion', 2, 387.5999999999999]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 10, [3, '7. Phrase-Level Scope Classification', 2, 446.39999999999986]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 11, [3, '8. Dual LLM with Fallback', 2, 517.1999999999998]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 12, [2, 'Data Pipeline', 2, 588.3999999999997]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 13, [2, 'Conversational Behaviors', 3, 70.0]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 14, [2, 'Evaluation ', 3, 193.60000000000002]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 15, [3, 'Unit/Integration Tests: 284 passing', 3, 226.80000000000004]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 16, [3, 'Live Trace Testing', 3, 339.6]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 17, [3, 'Evaluation Script', 3, 518.4]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 18, [2, 'Tech Stack', 3, 625.5999999999999]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 19, [2, 'File Structure', 4, 70.0]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 20, [2, 'What Didn', 4, 439.6]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 21, [2, 'How to Run Locally', 4, 587.2]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 22, [2, 'API Endpoints', 5, 70.0]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 23, [3, 'GET /health', 5, 103.19999999999999]
+   DEBUG: 2026-07-04 13:37:25,152:      pdf_renderer.py:   53: 24, [3, 'POST /chat', 5, 150.0]
