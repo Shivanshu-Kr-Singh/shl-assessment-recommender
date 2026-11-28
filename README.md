@@ -2,10 +2,8 @@
 
 A Conversational AI Agent that recommends SHL assessments from the Individual Test Solutions catalog. The agent is exposed as a stateless FastAPI service, carries full conversation history in each request, gathers context through clarifying questions, and returns structured recommendations grounded exclusively in the scraped SHL product catalog.
 
-![Demo](docs/demo.gif)
-<!-- TODO: replace docs/demo.gif with a real screenshot or GIF -->
 
-**Live demo:** [https://your-live-demo-url.onrender.com](https://your-live-demo-url.onrender.com) <!-- TODO: replace with your Render URL after deploying -->
+**Live demo:** [https://shl-assessment-recommender-r9rt.onrender.com/](https://shl-assessment-recommender-r9rt.onrender.com/)
 
 The free tier sleeps when idle, so the first load can take 1-2 minutes.
 
